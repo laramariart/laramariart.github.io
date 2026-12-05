@@ -83,16 +83,24 @@ document.onclick=reEnable
         
 <main id="main" class="site-main" role="main">
 <div id="content" class="main-content">
-<div id="primary" class="content-area">
-    
-    
-<header class="entry-header" >
-	<h2 class="entry-title" style="font-size:20px; color:white; text-transform:uppercase;padding: 15px 0 0 5px; margin-bottom:0pxs ">Fragments</h2>							
-    </header>
-    
-    <!-- .entry-header -->    	    
-<!-- masonry -->   
-<div class="article-container">       
+<!-- VIEW 1: Landing Hero Splash Screen -->
+<div id="landing-hero" style="position: fixed; top: 0; left: 0; width: 100vw; height: 100vh; height: 100dvh; z-index: 999999; background-color: #000; background-image: url('img/20261203.jpeg'); background-size: cover; background-position: center top;">
+  <a href="#" onclick="enterGallery(); return false;" style="display: flex; align-items: center; justify-content: center; width: 100%; height: 100%; text-decoration: none; background: rgba(0, 0, 0, 0);">
+   <h1 style="color: #ffffff; font-family: 'times new roman', serif; font-weight: 400; font-size: clamp(14px, 1.5vw, 42px); text-transform: uppercase; letter-spacing: 0.35em; text-align: center; text-shadow: 0 2px 10px rgba(0,0,0,0.8); padding: 20px; margin: 0; line-height: 1.6;">
+  Lara Mari <br>
+  <span style="font-style: italic; text-transform: none; font-size: 0.78em; letter-spacing: 0.2em; display: inline-block; margin-top: 0.6em;">Notes of a Painter</span>
+</h1>
+  </a>
+</div>
+
+    <!-- VIEW 2: Main Masonry Gallery (Hidden initially) -->
+    <div id="masonry-gallery" style="display: none;">
+      <div id="primary" class="content-area">
+        <header class="entry-header">
+          <h2 class="entry-title" style="font-size:20px; color:white; text-transform:uppercase; padding: 15px 0 0 5px; margin-bottom:0px;">Fragments</h2>							
+        </header>
+        
+        <div class="article-container">       
 
 
 <!--START OF POSTS -->
@@ -332,10 +340,15 @@ document.onclick=reEnable
 
         <!-- end of posts -->
                 	</div>
-	</div><!-- .content-area -->
-			</div> <!-- #content -->
-		</main><!-- .site-main -->
-	</div> <!-- #page -->
+	  </div><!-- .content-area -->
+    </div><!-- #masonry-gallery -->
+
+  </div> <!-- #content -->
+</main><!-- .site-main -->
+    
+    
+    </div> <!-- #page -->
+
 	<!--<footer class="site-footer">
 		<div class="footer-content">
 					</div>
@@ -534,6 +547,28 @@ document.onclick=reEnable
   });
 })();
 </script>
+    
+    <!-- Transition to Masonry Script -->
+<script>
+  function enterGallery() {
+    var hero = document.getElementById('landing-hero');
+    var gallery = document.getElementById('masonry-gallery');
+    
+    // Fade out landing hero
+    hero.style.transition = 'opacity 0.5s ease';
+    hero.style.opacity = '0';
+    
+    setTimeout(function() {
+      hero.style.display = 'none';
+      gallery.style.display = 'block';
+      // Trigger masonry layout recalculation if needed
+      if (typeof jQuery !== 'undefined' && jQuery('.article-container').masonry) {
+        jQuery('.article-container').masonry('reload');
+      }
+    }, 500);
+  }
+</script>
+ 
     
     <!-- Default Statcounter code for laramari.art
 https://laramari.art/ -->
