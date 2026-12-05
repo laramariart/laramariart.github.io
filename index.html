@@ -96,22 +96,32 @@ document.onclick=reEnable
 
 
 <!--START OF POSTS -->
-    
+ <!-- post 2026 Dec 3--> 
+<article class="status-publish has-post-thumbnail hentry">
+        <a href="#" onClick="return false;">
+            <div class="load image">
+            <img width="600" height="909" src="img/20261203.jpeg" class="attachment-hue-portfolio-overview size-hue-portfolio-overview wp-post-image"  sizes="(max-width: 600px) 100vw, 600px"/>
+                <p>nude study after Vanderpoel</p>
+                    </div> 
+                       </a>	    
+</article>  
+ <!-- post 2026 Dec 5--> 
+<article class="status-publish has-post-thumbnail hentry">
+        <a href="#" onClick="return false;">
+            <div class="load image">
+            <img width="600" height="909" src="img/20261205.jpeg" class="attachment-hue-portfolio-overview size-hue-portfolio-overview wp-post-image"  sizes="(max-width: 600px) 100vw, 600px"/>
+                <p>studies</p>
+                    </div> 
+                       </a>	    
+</article>   
+ 
+
 <!-- post 2026 Nov 29--> 
 <article class="status-publish has-post-thumbnail hentry">
         <a href="#" onClick="return false;">
             <div class="load image">
             <img width="600" height="909" src="img/20261129.JPG" class="attachment-hue-portfolio-overview size-hue-portfolio-overview wp-post-image"  sizes="(max-width: 600px) 100vw, 600px"/>
-                <p>Unresolved. Oil on linen, 9.5x13in. </p>
-                    </div> 
-                       </a>	    
-</article>
-<!-- post 2026 Nov 29b--> 
-<article class="status-publish has-post-thumbnail hentry">
-        <a href="#" onClick="return false;">
-            <div class="load image">
-            <img width="600" height="909" src="img/20261129b.JPG" class="attachment-hue-portfolio-overview size-hue-portfolio-overview wp-post-image"  sizes="(max-width: 600px) 100vw, 600px"/>
-                
+                 <p>unresolved self-portrait. oil on linen</p>
                     </div> 
                        </a>	    
 </article>
@@ -121,22 +131,6 @@ document.onclick=reEnable
             <div class="load image">
             <img width="600" height="909" src="img/20261115.jpg" class="attachment-hue-portfolio-overview size-hue-portfolio-overview wp-post-image"  sizes="(max-width: 600px) 100vw, 600px"/>
                 <p>Opti-Free. Oil on linen, 8x10in. </p>
-                    </div> 
-                       </a>	    
-</article>
-<!-- post 2026 Nov 15 gif--> 
-<article class="status-publish has-post-thumbnail hentry">
-        <a href="#" onClick="return false;">
-            <div class="load image">
-            <img width="600" height="909" src="img/20261115.GIF" class="attachment-hue-portfolio-overview size-hue-portfolio-overview wp-post-image"  sizes="(max-width: 600px) 100vw, 600px"/>
-                    </div> 
-                       </a>	    
-</article>
-<!-- post 2026 Nov 19--> 
-<article class="status-publish has-post-thumbnail hentry">
-        <a href="#" onClick="return false;">
-            <div class="load image">
-            <img width="600" height="909" src="img/20261119.jpeg" class="attachment-hue-portfolio-overview size-hue-portfolio-overview wp-post-image"  sizes="(max-width: 600px) 100vw, 600px"/>
                     </div> 
                        </a>	    
 </article>
@@ -207,6 +201,16 @@ document.onclick=reEnable
                     </div> 
                        </a>	    
 </article>
+ 
+<!-- random pic--> 
+<article class="status-publish has-post-thumbnail hentry">
+        <a href="#" onClick="return false;">
+            <div class="load image">
+            <img width="600" height="909" src="img/lara.jpeg" class="attachment-hue-portfolio-overview size-hue-portfolio-overview wp-post-image"  sizes="(max-width: 600px) 100vw, 600px" style="border-radius: 50%; object-fit: cover; padding:1em; width: 95%; "  />
+                    </div> 
+                       </a>	    
+</article>
+    
 <!-- post 2026 Aug 17--> 
 <article class="status-publish has-post-thumbnail hentry">
         <a href="#" onClick="return false;">
@@ -339,10 +343,14 @@ document.onclick=reEnable
 		<script type='text/javascript' src='js/masonry.min.js'></script>
 <script type='text/javascript' src='js/jquery.masonry.min.js'></script>
     <script type="text/javascript" src="js/load.js"></script>   
- 
+
+<!--shadowbox-->
   <div id="sb-modal" style="display: none;">
   <span id="sb-close">&times;</span>
-  <img id="sb-img" src="" alt="Enlarged view">
+  <div id="sb-wrap">
+    <img id="sb-img" src="" alt="Enlarged view">
+    <p id="sb-caption"></p>
+  </div>
 </div>
 
 <style>
@@ -370,16 +378,26 @@ document.onclick=reEnable
     -webkit-tap-highlight-color: transparent;
   }
 
+  #sb-wrap {
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: flex-start !important;
+    max-width: 85vw !important;
+    max-height: 85dvh !important;
+    max-height: 85vh !important;
+    margin: auto !important;
+  }
+
   #sb-img {
     position: relative !important;
     max-width: 85vw !important;
-    max-height: 85dvh !important; /* Respects visible mobile height */
-    max-height: 85vh !important;  /* Fallback for older browsers */
+    max-height: calc(85dvh - 35px) !important; /* Leaves room for caption */
+    max-height: calc(85vh - 35px) !important;  /* Fallback for older browsers */
     width: auto !important;
     height: auto !important;
     object-fit: contain !important;
     
-    margin: auto !important;
+    margin: 0 !important;
     padding: 0 !important;
     border: none !important;
     display: block !important;
@@ -389,6 +407,14 @@ document.onclick=reEnable
     -webkit-touch-callout: none;
     -webkit-user-select: none;
     user-select: none;
+  }
+
+  #sb-caption {
+    padding: 5px 3px 0em 3px !important;
+    margin: 4px 0 0 0 !important;
+    text-align: left !important;
+    max-width: 100% !important;
+    display: none;
   }
 
   #sb-close {
@@ -409,15 +435,25 @@ document.onclick=reEnable
 (function() {
   var modal = document.getElementById('sb-modal');
   var modalImg = document.getElementById('sb-img');
+  var modalCaption = document.getElementById('sb-caption');
 
   var touchStartX = 0;
   var touchStartY = 0;
   var isSwipingOrScrolling = false;
   var isClosingCooldown = false;
 
-  function openBox(src) {
+  function openBox(src, captionText) {
     if (!src || isClosingCooldown) return;
     modalImg.src = src;
+
+    if (captionText && captionText.trim() !== '') {
+      modalCaption.textContent = captionText;
+      modalCaption.style.display = 'block';
+    } else {
+      modalCaption.textContent = '';
+      modalCaption.style.display = 'none';
+    }
+
     modal.style.display = 'flex';
   }
 
@@ -428,6 +464,8 @@ document.onclick=reEnable
     }
     modal.style.display = 'none';
     modalImg.src = '';
+    modalCaption.textContent = '';
+    modalCaption.style.display = 'none';
 
     isClosingCooldown = true;
     setTimeout(function() {
@@ -471,7 +509,12 @@ document.onclick=reEnable
           e.preventDefault();
           e.stopPropagation();
           if (e.stopImmediatePropagation) e.stopImmediatePropagation();
-          openBox(target.src);
+
+          var article = target.closest('article');
+          var pTag = article ? article.querySelector('p') : null;
+          var captionText = pTag ? pTag.textContent.trim() : '';
+
+          openBox(target.src, captionText);
           return false;
         }
         parent = parent.parentElement;

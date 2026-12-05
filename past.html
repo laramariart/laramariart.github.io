@@ -254,9 +254,13 @@ Page Title -->
 <script type='text/javascript' src='js/jquery.masonry.min.js'></script>
     <script type="text/javascript" src="js/load.js"></script>   
  
-  <div id="sb-modal" style="display: none;">
+<!--shadowbox-->
+ <div id="sb-modal" style="display: none;">
   <span id="sb-close">&times;</span>
-  <img id="sb-img" src="" alt="Enlarged view">
+  <div id="sb-wrap">
+    <img id="sb-img" src="" alt="Enlarged view">
+    <p id="sb-caption"></p>
+  </div>
 </div>
 
 <style>
@@ -284,16 +288,26 @@ Page Title -->
     -webkit-tap-highlight-color: transparent;
   }
 
+  #sb-wrap {
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: flex-start !important;
+    max-width: 85vw !important;
+    max-height: 85dvh !important;
+    max-height: 85vh !important;
+    margin: auto !important;
+  }
+
   #sb-img {
     position: relative !important;
     max-width: 85vw !important;
-    max-height: 85dvh !important; /* Respects visible mobile height */
-    max-height: 85vh !important;  /* Fallback for older browsers */
+    max-height: calc(85dvh - 35px) !important; /* Leaves room for caption */
+    max-height: calc(85vh - 35px) !important;  /* Fallback for older browsers */
     width: auto !important;
     height: auto !important;
     object-fit: contain !important;
     
-    margin: auto !important;
+    margin: 0 !important;
     padding: 0 !important;
     border: none !important;
     display: block !important;
@@ -303,6 +317,14 @@ Page Title -->
     -webkit-touch-callout: none;
     -webkit-user-select: none;
     user-select: none;
+  }
+
+  #sb-caption {
+    padding: 5px 3px 0em 3px !important;
+    margin: 4px 0 0 0 !important;
+    text-align: left !important;
+    max-width: 100% !important;
+    display: none;
   }
 
   #sb-close {
@@ -323,15 +345,25 @@ Page Title -->
 (function() {
   var modal = document.getElementById('sb-modal');
   var modalImg = document.getElementById('sb-img');
+  var modalCaption = document.getElementById('sb-caption');
 
   var touchStartX = 0;
   var touchStartY = 0;
   var isSwipingOrScrolling = false;
   var isClosingCooldown = false;
 
-  function openBox(src) {
+  function openBox(src, captionText) {
     if (!src || isClosingCooldown) return;
     modalImg.src = src;
+
+    if (captionText && captionText.trim() !== '') {
+      modalCaption.textContent = captionText;
+      modalCaption.style.display = 'block';
+    } else {
+      modalCaption.textContent = '';
+      modalCaption.style.display = 'none';
+    }
+
     modal.style.display = 'flex';
   }
 
@@ -342,6 +374,8 @@ Page Title -->
     }
     modal.style.display = 'none';
     modalImg.src = '';
+    modalCaption.textContent = '';
+    modalCaption.style.display = 'none';
 
     isClosingCooldown = true;
     setTimeout(function() {
@@ -385,7 +419,12 @@ Page Title -->
           e.preventDefault();
           e.stopPropagation();
           if (e.stopImmediatePropagation) e.stopImmediatePropagation();
-          openBox(target.src);
+
+          var article = target.closest('article');
+          var pTag = article ? article.querySelector('p') : null;
+          var captionText = pTag ? pTag.textContent.trim() : '';
+
+          openBox(target.src, captionText);
           return false;
         }
         parent = parent.parentElement;
