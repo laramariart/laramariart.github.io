@@ -1964,13 +1964,15 @@ div.wpcf7 .form-field select {
     z-index: 0;
   }
 }
+
+ /* Temporarily remove this rule to Keep Non-Mobile Viewports Capped at Three Columns
 @media screen and (min-width: 2200px) {
   .article-container article {
     width: 25% !important;
     z-index: 4 !important;
   }
 }
-
+*/
 
 @media screen and (min-width: 1023px) {
   .article-container article {
